@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "Ding.minimum_edge_structure",
+    "Ding.proper_trace_rules",
+    "Ding.projective_threshold",
+    "Ding.colored_core_iff",
+    "Ding.four_printed_cores",
+    "Ding.cyclic_blocker_certificate"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
