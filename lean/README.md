@@ -1,40 +1,40 @@
-# Weighted clutter obstructions and the four order-eleven cores
+# Minimum edges of minor-minimal failures of weighted 3-ideality
 
-Version 1.00 · December 10, 2026 · Dave Goel
+Let E be a finite clutter, a family of edges in which none properly contains
+another. Suppose E fails weighted 3-ideality, but deleting or contracting
+any one vertex gives a weighted 3-ideal family. Then the smallest edge has
+size two or three. If the minimum is three, E is weighted 2-ideal, every vertex
+belongs to a triple, and for each pair of distinct vertices some triple contains
+exactly one of them.
 
-A clutter is a family of sets called edges, with no edge containing another. A transversal hits every edge. A weighted cover of demand three places an integer number of copies at each vertex and hits each edge at least three times. The question is when the cheapest such cover costs exactly three times the cheapest transversal, for every choice of nonnegative integer vertex costs.
+A transversal meets every edge. A cover of demand r assigns nonnegative integer
+multiplicities to the vertices so that each edge receives at least r copies.
+Weighted r-ideality means that for every nonnegative integer cost vector and
+every such cover there is a transversal whose cost, multiplied by r, is at most
+the cost of the cover. This formulation also handles infeasible demands.
 
-Lean proves the all-order minimum-edge restriction for a minor-minimal failure of this equality. Every such clutter has a minimum edge of size two or three. At width three it is already 2-ideal, every vertex lies in a triple, and the triples distinguish every pair of vertices. The formalization also checks structural and numerical results for the four named order-eleven systems in Table 2. [Frozen public paper](https://zenodo.org/records/24900606)
+The sole comparison is `Ding.minimum_edge_structure`. It covers the all-order
+threshold in Theorem 1.1(1), the relevant consequence of Theorem 2.2(2) and the
+two triple-incidence conclusions of Lemma 2.4(1). It gives no exhaustive
+classification through eleven vertices. The other five results remain in the
+proof library.
 
-| Compared declaration | Result |
-|---|---|
-| `Ding.minimum_edge_structure` | Minimum width, automatic 2-ideality, triple coverage, and distinct triple-incidence columns. |
-| `Ding.proper_trace_rules` | Necessary regular-system and spoke tests in each proper deletion–contraction trace. The regular test applies to the paper's odd cycles and small cubic systems. |
-| `Ding.projective_threshold` | The degenerate projective plane on a center and at least two leaves is minor-minimal non-`t`-ideal for every demand `t ≥ 2`. |
-| `Ding.colored_core_iff` | A reversible representation of an eleven-site cubic Lehman incidence system around any specified mate, using ten edges on seven ordinary sites and four colors. |
-| `Ding.four_printed_cores` | For each printed core, exact cubic incidence, weighted failure at demand three, eleven minimum transversals with the indexed mate identity, and the individual extra-edge counts below. |
-| `Ding.cyclic_blocker_certificate` | The blocker of the eleven cyclic four-intervals consists of eleven triples and thirty-three quadruples. Its blocker is the original interval family, and it fails weighted 3-ideality. |
+See [the guide](WHAT_TO_READ.md) for the proof and [the claim map](CLAIM_MAP.tsv)
+for the supporting results.
 
-For the four-interval blocker, the triples are the translates of `{0,4,8}` modulo 11. The quadruples fall into three translation orbits. The unit-cost cover placing one copy on each vertex costs 11; repeating a minimum transversal three times costs 12.
+## How to verify
 
-The supporting library proves this blocker is weighted 2-ideal. After cutting the cycle at any vertex, it extracts two surviving four-intervals within the given two-cover capacities. The contraction threshold then gives 2-ideality on the original eleven sites.
-
-| Table 2 core | Individual extra-edge candidates |
-|---|---:|
-| Cyclic triples | 132 |
-| First modified core | 102 |
-| Second modified core | 74 |
-| Third modified core | 87 |
-
-Each counted set has size four through six, contains no core triple, and meets every minimum transversal. Classifying entire families of additional edges requires the paper's further trace conditions. The published catalogue supplies the claim that the four printed cores exhaust all isomorphism classes. The paper's universal classification through order eleven also uses results beyond this formalization.
-
-## Reproduction
-
-Use Lean 4.35.0 and the Mathlib revision pinned in `lake-manifest.json`. Run the following in the project directory.
+Install [Lean with elan](https://lean-lang.org/install/). In `lean/`, using
+the pinned Lean and Mathlib 4.35.0 dependencies, run
 
 ```sh
-./scripts/check.sh
+bash scripts/check.sh
 lake comparator --config=comparator.json
 ```
 
-The six intentional placeholders belong to the independent statement file. The solution uses ordinary Lean kernel proofs, including kernel reduction of finite arithmetic certificates. See `CLAIM_MAP.tsv` for the printed theorem labels and `AUDIT_NOTES.md` for representation and verification details.
+The first command checks the frozen hashes, builds the library and verifies
+166 named axiom reports including the one compared theorem. The second compares
+that theorem with the statement in `RegistryChallenge.lean`, the only file with a
+deliberate proof placeholder. On success it prints `Your solution is okay!`
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License, Version 2.0.

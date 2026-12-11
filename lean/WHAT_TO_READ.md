@@ -1,71 +1,65 @@
-# What to Read — Proof Guide
+# Minimum edges of minor-minimal failures of weighted 3-ideality
 
-This guide explains what `lean/` proves, how its Lean statements correspond to the frozen `v1.00`
-manuscript (*Ding's (1993) 3-Ideal Clutter Conjecture Holds Through Order 11 Without 2-Edges*,
-Dave Goel, December 6, 2026, 35 pp.), and how the release is verified.
+Let E be a finite clutter, a family of edges in which none properly contains
+another. Suppose E fails weighted 3-ideality, but deleting or contracting
+any one vertex gives a weighted 3-ideal family. Then the smallest edge has
+size two or three. If the minimum is three, E is weighted 2-ideal, every vertex
+belongs to a triple, and for each pair of distinct vertices some triple contains
+exactly one of them.
 
-## 1. Standalone Compared Theorems (`RegistryChallenge.lean` / `RegistrySolution.lean`)
+A transversal meets every edge. A cover of demand r assigns nonnegative integer
+multiplicities to the vertices so that each edge receives at least r copies.
+Weighted r-ideality means that for every nonnegative integer cost vector and
+every such cover there is a transversal whose cost, multiplied by r, is at most
+the cost of the cover. This formulation also handles infeasible demands.
 
-All `6` declarations in `comparator.json` are **100% unconditional**, checked with exact definition
-matching (`"definition_names": []`), and depend strictly on Mathlib and Lean's three standard
-axioms (`propext`, `Classical.choice`, `Quot.sound`):
+The sole comparison is `Ding.minimum_edge_structure`. It covers the all-order
+threshold in Theorem 1.1(1), the relevant consequence of Theorem 2.2(2) and the
+two triple-incidence conclusions of Lemma 2.4(1). It gives no exhaustive
+classification through eleven vertices. The other five results remain in the
+proof library.
 
-1. **`Ding.minimum_edge_structure`** (**Theorem 1.1(1)**, **Theorem 2.2(2)**, and triple-incidence
-   clauses of **Lemma 2.4(1)**, proved in `Ding/Results.lean` via `Ding/Threshold.lean`,
-   `Ding/Shadow.lean`, and `Ding/Twins.lean`):
-   - At arbitrary order `n`, any minor-minimal non-3-ideal clutter has minimum edge size `2` or
-     `3`, and when every edge has size `≥ 3` it is weighted 2-ideal, covers every vertex by a
-     triple, and separates every distinct vertex pair by a triple.
-2. **`Ding.proper_trace_rules`** (**Theorem 7.2(1)**, proved in `Ding/Traces.lean`):
-   - Necessity of the regular degree `≤ 3` nondivisible-order proper-trace condition and the spoke
-     proper-trace condition for minor-minimal non-3-ideal clutters.
-3. **`Ding.projective_threshold`** (**Theorem 2.2(1)**, degenerate branch, proved in
-   `Ding/Projective.lean`):
-   - Every degenerate projective plane `J_k` (`k ≥ 2`) is a clutter and is minor-minimal
-     non-`t`-ideal for every weighted demand `t ≥ 2`.
-4. **`Ding.colored_core_iff`** (**Theorem 7.2(2)**, proved in `Ding/Colors.lean`):
-   - Reversible 4-edge-colored multigraph representation of an 11-site cubic Lehman system about a
-     specified mate.
-5. **`Ding.four_printed_cores`** (**Theorem 7.1(1)** and **Table 2**, proved in
-   `Ding/TableChecks.lean` via `Ding/Table2.lean`, `Ding/TableData.lean`, and
-   `Ding/Certificates.lean`):
-   - Kernel-checked certificates (zero `native_decide`) verifying cubic regularity, clutter
-     property, weighted non-3-ideality, all `11` minimum 4-transversals, indexed Lehman mate
-     identity, and individual extra-edge candidate counts (`132`, `102`, `74`, `87`) satisfying
-     the size, row-containment, and mate-hitting tests for all four named Table 2 cores.
-6. **`Ding.cyclic_blocker_certificate`** (**Theorem 7.1(3)**, proved in
-   `Ding/BlockerCertificate.lean` via `Ding/Blocker.lean`):
-   - Exact blocker of the 11 cyclic 4-intervals (`11` step-4 triples and `33` quadruples),
-     double-blocking recovery, and unit-weight non-3-ideality.
+## From minors to triples
 
-## 2. Supporting Unconditional Modules (`Ding/`, `160` Additional Audited Declarations)
+The definitions in [Ding/Definitions.lean](Ding/Definitions.lean) let edges have
+different sizes. Deletion drops edges through the vertex. Contraction erases the
+vertex from each edge. Removing redundant supersets leaves both the multicover
+and transversal conditions unchanged.
 
-All `166` audited declarations in `PrintAxioms.lean` (`6` compared targets + `160` supporting
-theorems across `24` modules under `lean/Ding/`) are 100% unconditional:
+In [Threshold.lean](Ding/Threshold.lean), a singleton would reduce the problem
+to deletion. If every edge had size at least four, every contraction would have
+a feasible three-cover placing one copy at each vertex. The weights witnessing
+failure would then contradict 3-ideality of the contraction. Applying the same
+threshold at demand two proves 2-ideality when the minimum size is three.
 
-- **Weighted multicover & minors (`Ding/Weights.lean`, `Minors.lean`, `TraceMinors.lean`):**
-  `RIdeal_iff_tau`, `rIdeal_mono`, `rIdeal_minor_closed`, `minorMinimal_iff_proper`.
-- **Structural toolkit (`Ding/LinkFloor.lean`, `Complement.lean`, `Shadow.lean`, `OrderEleven.lean`):**
-  `minorMinimal3_fractional_obstruction`, `simultaneous_link_floor`, `complement_obstruction`,
-  `minorMinimal_shadow_count`, `minorMinimal_shadow_K4_free`, `minorMinimal_shadow_K5_free`,
-  `orderEleven_trace_parameter_reduction`.
-- **Small witnesses & nonsquare blocker (`Ding/Small.lean`, `WidthThreeExample.lean`, `BlockerTwo.lean`):**
-  `blocker_c5Edges_minorMinimal_three`, `blocker_fanoLines`, `fanoLines_not_rIdeal_three`,
-  `blocker_c11Four_rIdeal_two`.
+In [Twins.lean](Ding/Twins.lean), contracting a vertex missed by all triples
+would again leave the one-copy cover feasible. If two vertices belonged to
+exactly the same triples, contracting either and doubling the other would force
+each of their costs to be strictly smaller than the other. These arguments
+combine in [Results.lean](Ding/Results.lean).
 
-## 3. Not Formalized
+## Further results
 
-Recorded honestly in `CLAIM_MAP.tsv` and `AUDIT_NOTES.md`:
-- Universal small-order closure through `n ≤ 11` and full order-11 classification (**Theorems
-  1.1(2)** and **1.2**);
-- General nondegenerate branch of **Theorem 2.2(1)**;
-- Sections 3–6 exhaustive classification (**Theorems 3.1–3.5, 4.1–4.2, 5.4** and **Propositions
-  3.3, 5.1–5.3, 6.1–6.4**);
-- Exhaustiveness of the four-core Table 2 catalogue, full completion sufficiency in
-  **Theorem 7.2**, and the full MNI claim for the nonsquare order-11 example `b(C_11^4)`.
+The [claim map](CLAIM_MAP.tsv) records the proper-trace tests, degenerate
+projective planes, colored representation, certificates for the four printed
+cores and the cyclic blocker calculation. The certificates do not establish
+that the catalogue is exhaustive. [Audit notes](AUDIT_NOTES.md) give details.
 
-## 4. Verification
+## Verification
 
-See `scripts/check.sh`, `PrintAxioms.lean`, `CLAIM_MAP.tsv`, and `AUDIT_NOTES.md`. Pending
-independent cold verification receipts (`scripts/check.sh`, `PrintAxioms.lean`, independent
-`leanchecker` `.olean` replay, and sandboxed `bwrap` `lake comparator` across all kernels).
+The [two commands](README.md#how-to-verify) build the proofs and compare the
+single statement. The proof files have no placeholders or custom axioms.
+On the unchanged library, all 166 axiom reports used only `propext`,
+`Classical.choice` and `Quot.sound`. Lean replayed all 24 Ding modules.
+The export covered 431 distinct names in 432 requests, including all 166
+audited declarations. It excluded three generated unsafe helpers. The 11,683
+records have SHA-256 `fdb6f26d434bae17f154a8e2058f34fe3d960f54739ce7bcad697a3ce86cbbf9`.
+
+All seven checker runs passed on this library export. Lean 4.35.0 ran in
+default and paranoid modes (`leanchecker --from-export` and
+`leanchecker-paranoid --from-export`). `lean4lean --import` counted 11,680
+declarations. `con-leche --verified` and `con-ron --verified` each counted
+11,683. Bundled NanoDa and standalone NanoDa 0.4.32 each checked 12,592
+declarations without typechecking errors and reported a separate diagnostic
+when printing axioms. They are two runs of one implementation. The counts
+follow each tool's convention.
