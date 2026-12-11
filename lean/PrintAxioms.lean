@@ -1,3 +1,4 @@
+module
 import RegistrySolution
 import Ding.Supporting
 #print axioms Ding.CubicLehman11.mate_count
