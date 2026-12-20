@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you cite this manuscript, please use the metadata below."
+title: "Ding's (1993) 3-Ideal Clutter Conjecture Holds Through Order 11 Without 2-Edges"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v2"
+date-released: "2026-12-20"
+doi: "10.5281/zenodo.24900605"
+repository-code: "https://github.com/david44hello/paper_ding-clutter-3ideal-order11"

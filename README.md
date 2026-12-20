@@ -1,22 +1,24 @@
 # Ding's (1993) 3-Ideal Clutter Conjecture Holds Through Order 11 Without 2-Edges
 
-**Author:** Dave Goel  
-**Version:** 1.00 (December 6, 2026)
+**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v2` (December 20, 2026 UTC; mathematics unchanged, Palomar registry and Lean 4 formalization links added)  
+**Preprint (Hexagon Math):** [hexagonmath.org/2612.00674](https://hexagonmath.org/2612.00674)  
+**Preprint (Zenodo Concept DOI — latest version):** [10.5281/zenodo.24900605](https://doi.org/10.5281/zenodo.24900605) (v1: [10.5281/zenodo.24900606](https://doi.org/10.5281/zenodo.24900606))  
+**Palomar Registry:** [`PALOMAR-2026-12-14-000009`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000009&version=1)  
+**Lean 4 Formalization:** [`v2.01`](https://github.com/david44hello/paper_ding-clutter-3ideal-order11/tree/v2.01)
+
+[v2 Preprint PDF](paper/Goel_Ding_3Ideal_Clutter_Order11_v2.pdf) · [v2 LaTeX source](paper/Goel_Ding_3Ideal_Clutter_Order11_v2.tex)
+
+## Abstract
+
+A clutter is a finite family of pairwise incomparable subsets (edges) of a ground set. For an integer r ≥ 1 and nonnegative integer weights w, write τ_r^(w) for the minimum w-weight of a vertex multiset hitting every edge at least r times, with τ^(w) := τ_1^(w). A clutter is r-ideal if τ_r^(w) = r τ^(w) for all such w, and ideal if it is r-ideal for every r ≥ 1. In 1993, Guoli Ding proved that every minor-minimal clutter with τ_2 < 2τ either has a degenerate projective plane J_k (k ≥ 2) as a minor or obeys Alfred Lehman's square-matrix core identity, and conjectured this for all r ≥ 2; in the weighted setting, this asks whether every minor-minimal non-r-ideal clutter is J_k or has a Lehman core. This paper proves by hand that Ding's weighted conjecture holds at r = 3 for all clutters without 2-edges (width at least 3) on up to 11 vertices (width 2 remains open): every nondegenerate minimally non-ideal clutter of minimum edge size r is t-ideal iff t < r; every minor-minimal non-3-ideal clutter of width 3 on n ≤ 11 vertices is minimally non-ideal; and at n = 11 an exact three-rule local characterization classifies all completions of any cubic core by edges of sizes 4, 5, 6 alongside the four published cubic cores and their 4-edge-colored multigraph decomposition. Parts of the results are verified in Lean.
 
 ## Contents
 
-- `ding_clutter_3ideal_order11_v1.00_26110e3a.pdf` — Focused paper (35 pages, 4 figures).
-- `ding_clutter_3ideal_order11_v1.00.tex` — Complete standalone LaTeX source (reproduces the PDF identically).
-
-## Summary
-
-A clutter is a finite family of pairwise incomparable subsets (edges) of a ground set. For an integer $r \ge 1$ and nonnegative integer weights $w$, write $\tau_r^{(w)}$ for the minimum $w$-weight of a vertex multiset hitting every edge at least $r$ times, with $\tau^{(w)} := \tau_1^{(w)}$. A clutter is $r$-ideal if $\tau_r^{(w)} = r\tau^{(w)}$ for all such $w$, and ideal if it is $r$-ideal for every $r \ge 1$. In 1993, Guoli Ding proved that every minor-minimal clutter with $\tau_2 < 2\tau$ either has a degenerate projective plane $J_k$ ($k \ge 2$) as a minor or obeys Alfred Lehman's square-matrix core identity, and conjectured this for all $r \ge 2$; in the weighted setting, this asks whether every minor-minimal non-$r$-ideal clutter is $J_k$ or has a Lehman core.
-
-This paper proves by hand that Ding's weighted conjecture holds at $r = 3$ for all clutters without $2$-edges (width at least $3$) on up to $11$ vertices (width $2$ remains open):
-1. Every nondegenerate minimally non-ideal clutter of minimum edge size $r$ is $t$-ideal iff $t < r$, no minor-minimal non-$3$-ideal clutter has minimum edge size $\ge 4$ at any order, and every width-$3$ example is automatically $2$-ideal.
-2. Every minor-minimal non-$3$-ideal clutter of width $3$ on $n \le 11$ vertices is minimally non-ideal—with no examples for $n \in \{3, 4, 6, 9\}$, unique clutters $b(C_5)$ ($n = 5$) and $F_7$ ($n = 7$), an $(8, 3, 3, 1)$ core with repeated-pair degree $\le 2$ ($n = 8$), the unique Petersen-complement core ($n = 10$), and a cubic $(11, 3, 4, 1)$ core ($n = 11$).
-3. At $n = 11$, an exact three-rule local characterization classifies all completions of any cubic core by edges of sizes $4, 5, 6$—including an explicit nonsquare $4$-edge example $b(C_{11}^4)$ on the cyclic core—alongside the four published cubic cores and their $4$-edge-colored multigraph decomposition.
+- `paper/Goel_Ding_3Ideal_Clutter_Order11_v2.pdf` — Version `v2` preprint PDF (36 pages, US Letter).
+- `paper/Goel_Ding_3Ideal_Clutter_Order11_v2.tex` — Complete standalone comment-free LaTeX source for version `v2`.
+- Lean 4 formalization preserved verbatim at tag [`v2.01`](https://github.com/david44hello/paper_ding-clutter-3ideal-order11/tree/v2.01) (registered at [`PALOMAR-2026-12-14-000009`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000009&version=1)).
 
 ## Rights
 
-Copyright (C) Dave Goel. All rights reserved.
+All rights reserved for the preprint PDF and LaTeX source. The Lean 4 formalization at tag `v2.01` carries its own open-source license.
