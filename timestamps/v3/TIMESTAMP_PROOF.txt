@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-30 15:35:09 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 5f7974efaf5d53b6f7c2c8d0d5507276bc0f6bf18c878f7a485e7a3312ee2a00
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-30 15:35:07 UTC (signed by DigiCert, serial 0x30DF8AAEF27F69764F38FE12ABDFC009; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-30 15:35 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #982328 at 2026-12-30 16:38:35 UTC (block hash 000000000000000000009a77c3011048ae428b36a21ea26453e10c37766ae48c; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 5f7974efaf5d53b6f7c2c8d0d5507276bc0f6bf18c878f7a485e7a3312ee2a00) at 2026-12-30 15:35:07 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_Ding_3Ideal_Clutter_Order11_v3.pdf.tsr certifies Goel_Ding_3Ideal_Clutter_Order11_v3.pdf (SHA-256 e26063197bd4b72c113f2223c8b95c842f8a11d0d55e55530d31b4305fac6827) at 2026-12-30 15:35:07 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 5f7974efaf5d53b6f7c2c8d0d5507276bc0f6bf18c878f7a485e7a3312ee2a00) — Pending Bitcoin confirmation — submitted 2026-12-30 15:35 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_Ding_3Ideal_Clutter_Order11_v3.pdf.ots certifies Goel_Ding_3Ideal_Clutter_Order11_v3.pdf (SHA-256 e26063197bd4b72c113f2223c8b95c842f8a11d0d55e55530d31b4305fac6827) — Pending Bitcoin confirmation — submitted 2026-12-30 15:35 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 5f7974efaf5d53b6f7c2c8d0d5507276bc0f6bf18c878f7a485e7a3312ee2a00) — Confirmed in Bitcoin block #982328 at 2026-12-30 16:38:35 UTC (block 000000000000000000009a77c3011048ae428b36a21ea26453e10c37766ae48c).
+- OpenTimestamps (.ots): Goel_Ding_3Ideal_Clutter_Order11_v3.pdf.ots certifies Goel_Ding_3Ideal_Clutter_Order11_v3.pdf (SHA-256 e26063197bd4b72c113f2223c8b95c842f8a11d0d55e55530d31b4305fac6827) — Confirmed in Bitcoin block #982328 at 2026-12-30 16:38:35 UTC (block 000000000000000000009a77c3011048ae428b36a21ea26453e10c37766ae48c).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
