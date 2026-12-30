@@ -1,0 +1,137 @@
+version: v0.4
+project:
+  name: Minimum edges of minor-minimal failures of weighted 3-ideality
+  description: >-
+    Let E be a finite clutter, a family of edges in which none properly contains another. Suppose E fails weighted 3-ideality, but deleting or contracting any one vertex gives a weighted 3-ideal family. Then the smallest edge has size two or three. If the minimum is three, E is weighted 2-ideal, every vertex belongs to a triple, and for each pair of distinct vertices some triple contains exactly one of them.
+    The comparison covers this structural theorem at every finite order.
+    The other five results remain in the library. No exhaustive classification
+    through eleven vertices is claimed.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.CO
+  - math.OC
+  msc2020:
+  - 05C65
+  - 90C27
+  - 05B35
+  - 90C10
+sources:
+- title: "Ding's (1993) 3-Ideal Clutter Conjecture Holds Through Order 11 Without 2-Edges"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24900605
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24900605
+  relationship: formalizes
+- title: "Clutters with tau_2 = 2 tau"
+  authors:
+  - Guoli Ding
+  id: 10.1016/0012-365X(93)90484-B
+  type: paper
+  location: https://doi.org/10.1016/0012-365X(93)90484-B
+  relationship: background
+- title: "Ideal 0, 1 matrices"
+  authors:
+  - Gerard Cornuejols
+  - Beth Novick
+  id: 10.1006/jctb.1994.1009
+  type: paper
+  location: https://doi.org/10.1006/jctb.1994.1009
+  relationship: background
+- title: "Combinatorial Optimization: Packing and Covering"
+  authors:
+  - Gerard Cornuejols
+  id: 10.1137/1.9780898717105
+  type: book
+  location: https://doi.org/10.1137/1.9780898717105
+  relationship: background
+- title: "On the width-length inequality"
+  authors:
+  - Alfred Lehman
+  id: 10.1007/BF01582111
+  type: paper
+  location: https://doi.org/10.1007/BF01582111
+  relationship: background
+- title: "The width-length inequality and degenerate projective planes"
+  authors:
+  - Alfred Lehman
+  id: 10.1090/dimacs/001/10
+  type: paper
+  location: https://doi.org/10.1090/dimacs/001/10
+  relationship: background
+- title: "A catalog of minimally nonideal matrices"
+  authors:
+  - Christoph Lutolf
+  - Francois Margot
+  id: 10.1007/BF01194398
+  type: paper
+  location: https://doi.org/10.1007/BF01194398
+  relationship: background
+- title: "Structure of cubic Lehman matrices"
+  authors:
+  - Dillon Mayhew
+  - Irene Pivotto
+  - Gordon Royle
+  id: 10.37236/7947
+  type: paper
+  location: https://doi.org/10.37236/7947
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    The sole comparison is Ding.minimum_edge_structure. It treats arbitrary
+    nonnegative integer vertex costs and covers. For weighted r-ideality, every feasible
+    multicover must pay at least r times the cost of some transversal.
+    The challenge has one deliberate statement placeholder. All 25 proof
+    modules are complete. The library includes separate finite certificates
+    and structural results beyond the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, a Claude Duet blueprint informed initial
+      selection. OpenAI Codex wrote the Lean proofs and prepared the single
+      comparison. Google Gemini packaged the library. Separate Google Gemini
+      sessions reviewed the statements and ran the cold build, axiom checks
+      and replay. A separate OpenAI Codex session examined the verification
+      records. Review and production used distinct sessions.
+fidelity:
+  divergences: >-
+    Contraction removes the vertex from each edge and retains redundant
+    supersets. The library proves that removing these does not affect ideality.
+    Only the indicated structural conclusions are compared. Theorem 1.1(2),
+    Theorem 1.2, the general nondegenerate case of Theorem 2.2(1), exhaustive
+    catalogue and full completion sufficiency lie outside these proofs.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    A separate audit checked the selected statement against version 1.00.
+    The unchanged library passed all 166 axiom checks and all seven checker
+    runs on its export. These used Lean 4.35.0 in default and paranoid modes,
+    lean4lean --import, con-leche and con-ron in verified mode, and bundled
+    NanoDa and standalone NanoDa 0.4.32, two runs of one implementation.
+    See WHAT_TO_READ.md.
+alignment:
+  namespace: Ding
+  statements:
+  - source: >-
+      Theorem 1.1(1), the threshold consequence of Theorem 2.2(2) and the
+      two triple-incidence conclusions of Lemma 2.4(1).
+      Let E be a finite clutter, a family of edges in which none properly contains another. Suppose E fails weighted 3-ideality, but deleting or contracting any one vertex gives a weighted 3-ideal family. Then the smallest edge has size two or three. If the minimum is three, E is weighted 2-ideal, every vertex belongs to a triple, and for each pair of distinct vertices some triple contains exactly one of them.
+    lean: Ding.minimum_edge_structure
+    module: RegistryChallenge
+    status: proved
